@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Prime Numbers</title>
+    <style>
+        :root {
+            --bg: #f3f7fb;
+            --card: #ffffff;
+            --accent: #007bff;
+            --muted: #556677;
+        }
+
+        html,
+        body {
+            height: 100%;
+            margin: 0;
+            font-family: Inter, "Segoe UI", system-ui, Arial;
+        }
+
+        body {
+            background: linear-gradient(180deg, var(--bg), #e9f0fb);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+        }
+
+        .wrap {
+            width: 100%;
+            max-width: 920px;
+            display: flex;
+            gap: 22px;
+            align-items: stretch;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .card {
+            background: var(--card);
+            border-radius: 12px;
+            box-shadow: 0 8px 24px rgba(20, 40, 70, 0.06);
+            padding: 18px;
+            width: 420px;
+            min-height: 160px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        h3 {
+            margin: 0;
+            color: #073144;
+            font-size: 1.05rem;
+        }
+
+        label {
+            font-size: 0.9rem;
+            color: var(--muted);
+        }
+
+        input[type="number"] {
+            padding: 10px 12px;
+            border-radius: 8px;
+            border: 1px solid #d7e2f2;
+            font-size: 1rem;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        .controls {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            margin-top: 6px;
+        }
+
+        button {
+            padding: 10px 14px;
+            border-radius: 8px;
+            border: none;
+            cursor: pointer;
+            background: linear-gradient(180deg, var(--accent), #0056c1);
+            color: #fff;
+            font-weight: 600;
+        }
+
+        button.secondary {
+            background: transparent;
+            color: var(--accent);
+            border: 1px solid rgba(0, 123, 255, 0.15);
+        }
+
+        .output {
+            background: #f7fbff;
+            padding: 12px;
+            border-radius: 8px;
+            color: #0b2640;
+            font-weight: 600;
+            min-height: 44px;
+            overflow: auto;
+            white-space: pre-wrap;
+        }
+
+        .hint {
+            font-size: 0.85rem;
+            color: var(--muted);
+            margin-top: 4px;
+        }
+
+        @media (max-width:940px) {
+            .wrap {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .card {
+                width: 100%;
+                max-width: 560px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="wrap">
+
+        <div class="card" id="primeCard">
+            <h3>Check Prime Number</h3>
+            <label for="numInput">Enter a positive integer:</label>
+            <input id="numInput" type="number" min="1" placeholder="e.g. 37" />
+
+            <div class="controls">
+                <button id="checkBtn">Check & Print Primes</button>
+                <button class="secondary" id="clearBtn">Clear</button>
+            </div>
+
+            <div id="primeOutput" class="output">Result will appear here.</div>
+            <div class="hint">Click <strong>Check & Print Primes</strong> to run prime check and also generate the
+                list of prime numbers from 1 to 100.</div>
+        </div>
+
+
+        <div class="card" id="countCard">
+            <h3>Prime Numbers from 1 to 100</h3>
+
+            <div class="controls" style="margin-top:6px;">
+                <button id="printBtn" class="">Print Primes 1 → 100</button>
+                <button class="secondary" id="copyBtn" title="Copy numbers to clipboard">Copy</button>
+            </div>
+
+            <div id="countOutput" class="output">Primes will appear here.</div>
+            <div class="hint">Use the Copy button to copy the list to clipboard.</div>
+        </div>
+    </div>
+
+    <script>
+
+        const numInput = document.getElementById('numInput');
+        const checkBtn = document.getElementById('checkBtn');
+        const clearBtn = document.getElementById('clearBtn');
+        const primeOutput = document.getElementById('primeOutput');
+
+        const printBtn = document.getElementById('printBtn');
+        const countOutput = document.getElementById('countOutput');
+        const copyBtn = document.getElementById('copyBtn');
+
+
+        function isPrime(n) {
+            n = Number(n);
+            if (!Number.isInteger(n) || n < 2) return false;
+            if (n === 2) return true;
+            if (n % 2 === 0) return false;
+            const limit = Math.floor(Math.sqrt(n));
+            for (let i = 3; i <= limit; i += 2) {
+                if (n % i === 0) return false;
+            }
+            return true;
+        }
+
+
+        function generatePrimes1to100() {
+            const primes = [];
+            for (let i = 2; i <= 100; i++) {
+                if (isPrime(i)) primes.push(i);
+            }
+            return primes.join(', ');
+        }
+
+
+        checkBtn.addEventListener('click', () => {
+            const val = numInput.value.trim();
+            if (val === '') {
+                primeOutput.textContent = 'Please enter a number to check.';
+                return;
+            }
+            const n = Number(val);
+            if (!Number.isInteger(n) || n < 1) {
+                primeOutput.textContent = 'Enter a valid positive integer (≥1).';
+                return;
+            }
+
+            if (n === 1) {
+                primeOutput.textContent = '1 is NOT a prime number.';
+            } else {
+                const res = isPrime(n);
+                primeOutput.textContent = res ? `${n} is a PRIME number ✅` : `${n} is NOT a prime number ❌`;
+            }
+
+
+            countOutput.textContent = generatePrimes1to100();
+        });
+
+
+        clearBtn.addEventListener('click', () => {
+            numInput.value = '';
+            primeOutput.textContent = 'Result will appear here.';
+        });
+
+
+        printBtn.addEventListener('click', () => {
+            countOutput.textContent = generatePrimes1to100();
+        });
+
+
+        copyBtn.addEventListener('click', async () => {
+            try {
+                await navigator.clipboard.writeText(countOutput.textContent);
+                copyBtn.textContent = 'Copied ✓';
+                setTimeout(() => copyBtn.textContent = 'Copy', 1400);
+            } catch (err) {
+                alert('Copy failed. You can select and copy manually.');
+            }
+        });
+
+
+        countOutput.textContent = 'Click "Print Primes 1 → 100" or use the Check button.';
+    </script>
+
+</body>
+
+</html>

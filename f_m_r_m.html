@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Favourite Movies and Role Model</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        #role-model 
+        {
+            background-color: #e6ffe6;
+            border-left: 5px solid green;
+            padding: 15px;
+            margin-top: 30px;
+        }
+        p 
+        {
+            font-size: 16px;
+            line-height: 1.2;
+        }
+        .highlight 
+        {
+            color: darkred;
+            font-weight: bold;
+        }
+        .movie-list 
+        {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            list-style: none;
+            padding: 0;
+        }
+        .movie-item 
+        {
+            text-align: center;
+            margin: 10px;
+        }
+        .movie-item img 
+        {
+            width: 120px;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+        .movie-list li
+        {
+            font-style: italic;
+            color: #0077cc;
+            border: 2px solid #0077cc;
+            padding: 5px;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body style="background-color: #eaf4fb;">
+    <h1>5 Favourite Movies and Role Model</h1>
+    <h2>My Favourite Movies</h2>
+    <ul class="movie-list">
+        <li class="movie-item">
+            <img src="chhaava.jpg" alt="Chhaava">
+            <div>Chhaava</div>
+        </li>
+        <li class="movie-item">
+            <img src="chhichhore.jpg" alt="Chhichhore">
+            <div>Chhichhore</div>
+        </li>
+        <li class="movie-item">
+            <img src="kantara.jpg" alt="Pushpa">
+            <div>Kantara</div>
+        </li>
+        <li class="movie-item">
+            <img src="kgf_ch1.jpg" alt="KGF">
+            <div>KGF Chapter 1</div>
+        </li>
+        <li class="movie-item">
+            <img src="kgf_ch2.jpg" alt="KGF 2">
+            <div>KGF Chapter 2</div>
+        </li>
+    </ul>
+    <div id="role-model">
+        <h2>Role Model: Elon Musk</h2>
+        <div style="display: flex; gap: 20px;">
+            <img src="elon_musk.jpg" style="border-radius: 10%; width: 150px; height: 150px;">
+            <p>Entrepreneur, inventor, and tech visionary reshaping the future of humanity. 
+            <span class="highlight">Elon Musk</span>, born in 1971 in South Africa, is one of the most influential innovators and business magnates of the 21st century. 
+            He is the founder, CEO, and lead designer of SpaceX; CEO and product architect of Tesla, Inc.; co-founder of Neuralink, OpenAI, and The Boring Company; 
+            and owner of the social media platform X (formerly Twitter). Musk is known for his bold vision to colonize Mars, accelerate the world's transition to sustainable energy, 
+            and integrate AI with human consciousness. Under his leadership, SpaceX developed reusable rockets and launched the world's most powerful operational rocket, the Falcon Heavy. 
+            Tesla transformed the electric vehicle industry and spurred global adoption of clean energy solutions. His ventures into AI, brain-computer interfaces, and tunnel transportation 
+            demonstrate his drive to solve complex global problems. His fearless approach to risk, futuristic thinking, and disruptive innovation have positioned him as a central figure 
+            in shaping the future of technology and civilization.</p>
+        </div>
+    </div>
+</body>
+</html>

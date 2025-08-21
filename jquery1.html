@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>jQuery Effects</title>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+            text-align: center;
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container {
+            background: white;
+            padding: 25px 40px;
+            border-radius: 15px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+            max-width: 400px;
+            width: 100%;
+        }
+
+        h2 {
+            margin-bottom: 15px;
+            color: #333;
+        }
+
+        img {
+            width: 200px;
+            height: 250px;
+            position: relative;
+            border-radius: 10px;
+            border: 2px solid #ddd;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn-container {
+            margin-top: 20px;
+        }
+
+        button {
+            background-color: #ff758c;
+            border: none;
+            padding: 8px 15px;
+            margin: 5px;
+            color: white;
+            font-size: 14px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        button:hover {
+            background-color: #ff4e69;
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h2>✨ jQuery Effects on Image</h2>
+        <img src="chhaava.jpg" id="myImg">
+
+        <div class="btn-container">
+            <button id="hide">Hide</button>
+            <button id="show">Show</button>
+            <button id="slideUp">Slide Up</button>
+            <button id="slideDown">Slide Down</button>
+            <button id="fadeIn">Fade In</button>
+            <button id="fadeOut">Fade Out</button>
+            <button id="animate">Animate</button>
+        </div>
+    </div>
+
+    <script>
+        $(document).ready(function () {
+            $("#hide").click(function () { $("#myImg").hide(); });
+            $("#show").click(function () { $("#myImg").show(); });
+            $("#slideUp").click(function () { $("#myImg").slideUp(); });
+            $("#slideDown").click(function () { $("#myImg").slideDown(); });
+            $("#fadeIn").click(function () { $("#myImg").fadeIn(); });
+            $("#fadeOut").click(function () { $("#myImg").fadeOut(); });
+            $("#animate").click(function () {
+                $("#myImg").animate({ left: '+=50px', opacity: 0.5, height: "toggle" }, 1000)
+                    .animate({ left: '-=50px', opacity: 1, height: "toggle" }, 1000);
+            });
+        });
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,39 @@
+body 
+{
+    background-color: #fdfdfd;
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 20px;
+}
+
+h1 {
+    font-size: 28px;
+    color: #2c3e50;
+    text-align: center;
+    text-align: center;
+    background-color: #f3c7b0;
+    border-radius: 20px;
+    padding: 40px;
+    width: auto;
+    margin: auto;
+}
+
+.movie-list 
+{
+    list-style-type: square;
+    padding-left: 20px;
+}
+
+.movie-item 
+{
+    background-color: #f0f8ff;
+    margin-bottom: 10px;
+    padding: 10px;
+    border-left: 5px solid #2c3e50;
+    transition: background-color 0.3s;
+}
+
+.movie-item:hover 
+{
+    background-color: #d0ebff;
+}

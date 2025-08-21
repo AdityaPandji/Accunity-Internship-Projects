@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>JavaScript Introduction</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f0f8ff;
+            text-align: center;
+            padding: 30px;
+        }
+
+        button {
+            padding: 10px 20px;
+            font-size: 18px;
+            margin: 10px;
+            cursor: pointer;
+            background: #4cafef;
+            border: none;
+            color: white;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Welcome to JavaScript</h1>
+    <p>JavaScript makes web pages interactive!</p>
+
+    <button onclick="sayHello()">Click Me</button>
+    <button onclick="changeTitle()">Change Title</button>
+
+    <script>
+        function sayHello() {
+            alert("Hello! This is your first JavaScript interaction.");
+        }
+        function changeTitle() {
+            document.querySelector("h1").innerHTML = "Title Changed with JS!";
+        }
+    </script>
+
+</body>
+
+</html>

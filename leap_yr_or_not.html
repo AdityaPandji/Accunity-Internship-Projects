@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Leap Year Checker</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f7fa;
+            text-align: center;
+            padding: 50px;
+        }
+
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            max-width: 350px;
+            margin: auto;
+        }
+
+        h2 {
+            color: #333;
+        }
+
+        input {
+            padding: 8px;
+            width: 70%;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            margin: 10px 0;
+        }
+
+        button {
+            padding: 8px 15px;
+            border: none;
+            background-color: #007BFF;
+            color: white;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #0056b3;
+        }
+
+        p {
+            font-weight: bold;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h2>Leap Year Checker</h2>
+        <input type="number" id="yearInput" placeholder="Enter year e.g. 2024">
+        <br>
+        <button onclick="checkLeapYear()">Check</button>
+        <p id="result"></p>
+    </div>
+
+    <script>
+        function checkLeapYear() {
+            let year = document.getElementById("yearInput").value;
+            let resultText = "";
+
+            if (year === "") {
+                resultText = "Please enter a year.";
+            } else if ((year % 4 === 0 && year % 100 !== 0) || (year % 400 === 0)) {
+                resultText = year + " is a Leap Year ✅";
+            } else {
+                resultText = year + " is NOT a Leap Year ❌";
+            }
+
+            document.getElementById("result").innerText = resultText;
+        }
+    </script>
+</body>
+
+</html>

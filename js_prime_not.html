@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Prime Number Check</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #4facfe, #00f2fe);
+            text-align: center;
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container {
+            background: white;
+            padding: 25px 40px;
+            border-radius: 15px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+            max-width: 350px;
+            width: 100%;
+        }
+
+        h2 {
+            color: #333;
+        }
+
+        input {
+            padding: 10px;
+            font-size: 16px;
+            width: 80%;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            outline: none;
+            margin-top: 10px;
+        }
+
+        button {
+            background-color: #4facfe;
+            border: none;
+            padding: 10px 20px;
+            margin-top: 15px;
+            color: white;
+            font-size: 16px;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #3c9dfb;
+        }
+
+        p {
+            font-size: 18px;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h2>🔍 Prime Number Checker</h2>
+        <input type="number" id="num" placeholder="Enter a number">
+        <br>
+        <button onclick="checkPrime()">Check</button>
+        <p id="result"></p>
+    </div>
+
+    <script>
+        function checkPrime() {
+            let n = parseInt(document.getElementById("num").value);
+            let result = document.getElementById("result");
+
+            if (isNaN(n)) {
+                result.innerText = "⚠ Please enter a valid number!";
+                result.style.color = "orange";
+                return;
+            }
+
+            if (n <= 1) {
+                result.innerText = `${n} ❌ is NOT a prime number.`;
+                result.style.color = "red";
+                return;
+            }
+
+            for (let i = 2; i <= Math.sqrt(n); i++) {
+                if (n % i === 0) {
+                    result.innerText = `${n} ❌ is NOT a prime number.`;
+                    result.style.color = "red";
+                    return;
+                }
+            }
+
+            result.innerText = `${n} ✅ is a PRIME number.`;
+            result.style.color = "green";
+        }
+    </script>
+</body>
+
+</html>

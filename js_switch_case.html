@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Days of Week</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #89f7fe, #66a6ff);
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container {
+            background: white;
+            padding: 25px 40px;
+            border-radius: 15px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+            max-width: 350px;
+            width: 100%;
+            text-align: center;
+        }
+
+        h2 {
+            color: #333;
+        }
+
+        input {
+            padding: 10px;
+            font-size: 16px;
+            width: 80%;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            outline: none;
+            margin-top: 10px;
+        }
+
+        button {
+            background-color: #66a6ff;
+            border: none;
+            padding: 10px 20px;
+            margin-top: 15px;
+            color: white;
+            font-size: 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background 0.3s, transform 0.2s;
+        }
+
+        button:hover {
+            background-color: #4f8ae6;
+            transform: scale(1.05);
+        }
+
+        #output {
+            font-size: 18px;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h2>📅 Find Day of Week</h2>
+        <input type="number" id="dayNum" placeholder="Enter number (1-7)">
+        <br>
+        <button onclick="findDay()">Check Day</button>
+        <p id="output"></p>
+    </div>
+
+    <script>
+        function findDay() {
+            let day = parseInt(document.getElementById("dayNum").value);
+            let output = document.getElementById("output");
+
+            switch (day) {
+                case 1: output.innerHTML = "🌞 Sunday"; output.style.color = "#ff5733"; break;
+                case 2: output.innerHTML = "💼 Monday"; output.style.color = "#2980b9"; break;
+                case 3: output.innerHTML = "📚 Tuesday"; output.style.color = "#8e44ad"; break;
+                case 4: output.innerHTML = "🏃 Wednesday"; output.style.color = "#27ae60"; break;
+                case 5: output.innerHTML = "🍕 Thursday"; output.style.color = "#f39c12"; break;
+                case 6: output.innerHTML = "🎉 Friday"; output.style.color = "#e67e22"; break;
+                case 7: output.innerHTML = "🛌 Saturday"; output.style.color = "#16a085"; break;
+                default: output.innerHTML = "⚠ Invalid input! Please enter 1-7."; output.style.color = "red";
+            }
+        }
+    </script>
+</body>
+
+</html>
